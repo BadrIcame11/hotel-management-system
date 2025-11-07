@@ -1,0 +1,26 @@
+# Backend
+backend/target/
+backend/.idea/
+
+# Frontend  
+project/node_modules/
+project/dist/
+project/.vite/
+project/frontend.zip
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+*.log
+
+# Temporary
+*.zip
+*.tmp

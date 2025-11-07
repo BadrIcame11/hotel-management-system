@@ -1,0 +1,16 @@
+### Test Health Check
+GET http://localhost:8080/api/test/health
+
+### Test AI Chat Endpoint
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Bonjour, pouvez-vous me parler du spa ?",
+  "lang": "fr"
+}
+
+
+
+
+

@@ -1,0 +1,346 @@
+### ============================================
+### TESTS COMPLETS - SYSTÈME IA/NLP HÔTEL
+### ============================================
+### Ce fichier contient tous les tests pour valider le système
+### Utilisez-le avec l'outil HTTP Client d'IntelliJ IDEA
+
+### ============================================
+### 1. TEST DE SANTÉ - Vérifier que le backend fonctionne
+### ============================================
+GET http://localhost:8080/api/test/health
+
+### ============================================
+### 2. TESTS AVEC RÉPONSES PRÉDÉFINIES (Fallback)
+### ============================================
+### Ces questions devraient utiliser les réponses prédéfinies
+### car elles contiennent des mots-clés connus
+
+### Test 2.1 : Question sur le spa (français)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Bonjour, pouvez-vous me parler du spa ?",
+  "lang": "fr"
+}
+
+### Test 2.2 : Question sur le restaurant (français)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Quels sont les horaires du restaurant ?",
+  "lang": "fr"
+}
+
+### Test 2.3 : Question sur le ménage (français)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Quand passe le service de ménage ?",
+  "lang": "fr"
+}
+
+### Test 2.4 : Question sur le transport (français)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Comment puis-je aller à l'aéroport ?",
+  "lang": "fr"
+}
+
+### Test 2.5 : Question sur les activités (français)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Y a-t-il une piscine à l'hôtel ?",
+  "lang": "fr"
+}
+
+### Test 2.6 : Question sur le WiFi (français)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Quel est le mot de passe du WiFi ?",
+  "lang": "fr"
+}
+
+### Test 2.7 : Question sur le check-in (français)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "À quelle heure est le check-in ?",
+  "lang": "fr"
+}
+
+### ============================================
+### 3. TESTS EN ANGLAIS (Fallback)
+### ============================================
+
+### Test 3.1 : Question sur le spa (anglais)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Hello, can you tell me about the spa?",
+  "lang": "en"
+}
+
+### Test 3.2 : Question sur le restaurant (anglais)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "What are the restaurant hours?",
+  "lang": "en"
+}
+
+### ============================================
+### 4. TESTS AVEC QUESTIONS COMPLEXES (OpenAI)
+### ============================================
+### Ces questions devraient utiliser OpenAI car elles ne contiennent
+### pas de mots-clés directs et nécessitent une compréhension contextuelle
+### NOTE: Ces tests ne fonctionneront que si OpenAI a des crédits disponibles
+
+### Test 4.1 : Question personnalisée (devrait utiliser OpenAI)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Je vais arriver avec mon chien, pouvez-vous me donner des conseils pour qu'il se sente à l'aise ?",
+  "lang": "fr"
+}
+
+### Test 4.2 : Question contextuelle (devrait utiliser OpenAI)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "C'est mon anniversaire demain et je veux faire une surprise à ma femme, qu'est-ce que vous recommandez ?",
+  "lang": "fr"
+}
+
+### Test 4.3 : Question de comparaison (devrait utiliser OpenAI)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Quelle est la différence entre le massage suédois et le massage thaïlandais ? Lequel me conseillez-vous pour des douleurs au dos ?",
+  "lang": "fr"
+}
+
+### Test 4.4 : Question ouverte (devrait utiliser OpenAI)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Quels sont les meilleurs endroits à visiter près de l'hôtel si je n'ai que 2 heures de libre ?",
+  "lang": "fr"
+}
+
+### Test 4.5 : Question technique (devrait utiliser OpenAI)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "J'ai une réunion importante en visioconférence, avez-vous une salle avec un bon éclairage et une connexion internet stable ?",
+  "lang": "fr"
+}
+
+### Test 4.6 : Question allergie (devrait utiliser OpenAI)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Je suis allergique aux fruits de mer, pouvez-vous m'aider à choisir quoi commander au restaurant ce soir ?",
+  "lang": "fr"
+}
+
+### ============================================
+### 5. TESTS DE VARIATIONS DE QUESTIONS
+### ============================================
+### Tester différentes façons de poser la même question
+
+### Test 5.1 : Variation 1 - Spa
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "spa",
+  "lang": "fr"
+}
+
+### Test 5.2 : Variation 2 - Spa
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Je veux me détendre",
+  "lang": "fr"
+}
+
+### Test 5.3 : Variation 3 - Spa
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "massage",
+  "lang": "fr"
+}
+
+### ============================================
+### 6. TESTS DE GESTION D'ERREURS
+### ============================================
+
+### Test 6.1 : Message vide (devrait être rejeté par validation)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "",
+  "lang": "fr"
+}
+
+### Test 6.2 : Message très long (devrait être rejeté si > 2000 caractères)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Ceci est un message très long qui dépasse la limite...",
+  "lang": "fr"
+}
+
+### Test 6.3 : Langue non supportée (devrait fallback vers français)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "spa",
+  "lang": "es"
+}
+
+### Test 6.4 : Sans langue spécifiée (devrait utiliser français par défaut)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "spa"
+}
+
+### ============================================
+### 7. TESTS DE PERFORMANCE
+### ============================================
+### Vérifier la latence des réponses
+
+### Test 7.1 : Test de latence - Réponse prédéfinie (devrait être rapide < 10ms)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "spa",
+  "lang": "fr"
+}
+
+### Test 7.2 : Test de latence - Question complexe (OpenAI sera plus lent)
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Je veux organiser un dîner romantique pour ma femme, pouvez-vous me donner des suggestions détaillées ?",
+  "lang": "fr"
+}
+
+### ============================================
+### 8. TESTS DE QUESTIONS SANS MOTS-CLÉS
+### ============================================
+### Ces questions ne correspondent à aucun mot-clé prédéfini
+### Elles devraient utiliser OpenAI ou retourner une réponse générique
+
+### Test 8.1 : Question sans mot-clé connu
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Quelle est la politique d'annulation ?",
+  "lang": "fr"
+}
+
+### Test 8.2 : Question sans mot-clé connu
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Avez-vous un service de blanchisserie ?",
+  "lang": "fr"
+}
+
+### Test 8.3 : Question sans mot-clé connu
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Pouvez-vous me donner des informations sur les activités pour enfants ?",
+  "lang": "fr"
+}
+
+### ============================================
+### 9. TESTS DE SALUTATIONS
+### ============================================
+
+### Test 9.1 : Salutation simple
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Bonjour",
+  "lang": "fr"
+}
+
+### Test 9.2 : Salutation avec question
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Salut, comment ça va ?",
+  "lang": "fr"
+}
+
+### Test 9.3 : Demande d'aide
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Aide",
+  "lang": "fr"
+}
+
+### ============================================
+### 10. TESTS DE QUESTIONS MIXTES
+### ============================================
+### Questions qui combinent plusieurs sujets
+
+### Test 10.1 : Question mixte
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Je veux réserver un massage au spa et ensuite dîner au restaurant, pouvez-vous m'aider ?",
+  "lang": "fr"
+}
+
+### Test 10.2 : Question mixte
+POST http://localhost:8080/api/ai/chat
+Content-Type: application/json
+
+{
+  "message": "Quels sont les horaires du restaurant et du spa ?",
+  "lang": "fr"
+}
+
+
+
